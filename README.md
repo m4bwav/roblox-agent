@@ -57,8 +57,11 @@ the condensed rules for that case.
 
 ## Install
 
-The skills install nothing on their own. Roblox Studio, Roblox's agent plugin, Rokit and its tools, any MCP
-registration and an Open Cloud API key are all left to you to approve.
+New to this? Start with [Getting started](https://github.com/m4bwav/roblox-agent/wiki/Getting-Started).
+
+The skills install nothing on their own. [Roblox Studio](https://github.com/m4bwav/roblox-agent/wiki/Install-Roblox-Studio), Roblox's agent plugin,
+[Rokit and its tools](https://github.com/m4bwav/roblox-agent/wiki/Install-Rokit), any MCP registration and an [Open Cloud API key](https://github.com/m4bwav/roblox-agent/wiki/Open-Cloud) are
+all left to you to approve. The two scripts need [Python 3.9 or later](https://github.com/m4bwav/roblox-agent/wiki/Install-Python).
 
 In Claude Code:
 
