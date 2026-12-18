@@ -19,7 +19,7 @@ Topic: writing reviewable Roblox Luau with agents. Tier `moderate`. Last refresh
 
 ## Open questions
 
-- Will Roblox remove the old Luau type solver (promised "through 2026"), and what breaks in strict code when it does?
+- Will Roblox remove the old Luau type solver (promised "through 2026"; no removal date as of 2026-12-18), and what breaks in strict code when it does?
 - Will place-scoped Skills or AGENTS.md-style rules reach MCP clients?
 - Is the ForceField / Humanoid.Health bypass and similar engine trivia worth a reference file, or better left to the knowledge skill sets?
 
@@ -49,6 +49,12 @@ Testing:
 Best sources: Roblox docs (`.md`), DevForum Announcements, the three skill sets' repositories. Noisy: AI-written tutorial posts, vendor "best practices" blogs.
 
 ## Findings log
+
+### R-20261218-1 · 2026-12-18 · Scheduled refresh: quiet (m 0.1)
+- summary: Luau's old type solver is still available; the General Release post promised it "through 2026" and the per-place property for at least a year, with no removal date announced by 2026-12-18 (a Dec 2026 DevForum thread uses the old solver as a workaround for the new one's memory use). Studio MCP place tools and playtest edits, the Game Server API beta and new Open Cloud endpoints are covered by roblox-agent-studio and roblox-agent-cloud (refreshed 2026-12-18). Tooling, practice, testing: nothing new for this skill.
+- sources: https://devforum.roblox.com/t/general-release-luau%E2%80%99s-new-type-solver/4084991, https://create.roblox.com/docs/studio/mcp
+- magnitude: 0.1
+- applied: none
 
 ### R-20261101-2 · 2026-11-01 · Subject: NPC pathfinding agents, modifiers and seeded random
 - summary: `PathfindingService:CreatePath` takes agent parameters `AgentRadius`, `AgentHeight`, `AgentCanJump`, `AgentCanClimb`, `WaypointSpacing` and `Costs`; `Costs` keys are material names or `PathfindingModifier.Label` values, and a modifier's `PassThrough` lets paths cross its part. `Path:ComputeAsync` yields and `Path.Blocked` fires when a computed path is obstructed. `Random.new(seed)` gives an independent stream (`NextInteger`, `NextNumber`, `Clone`). Read on create.roblox.com 2026-11-01. Book reason: Millington, AI for Games, ch. 2, 4, 6, 8, 10, 11 (awareness and state cues, per-unit path cost, time slicing, a random stream per subsystem).
