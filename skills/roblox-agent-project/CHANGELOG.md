@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261218-1 · 2026-12-18 · Rojo 7.8: upload key scopes
+- because: R-20261218-1
+- files: SKILL.md (route table; Step 5: scaffold or convert)
+- The route table names Rojo 7.8, and Step 5 lists the Open Cloud key scopes `rojo upload` now needs.
+
 ### C-20261010-2 · 2026-10-10 · Description: luau-lsp type errors belong to roblox-agent-checks
 - because: T-20261010-3 (checks trigger-2 loaded roblox-agent-project first on "why does luau-lsp say Unknown global")
 - files: SKILL.md frontmatter description
