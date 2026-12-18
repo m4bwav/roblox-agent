@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261218-1 · 2026-12-18 · Edit during playtest, place tools, background frame rate
+- because: R-20261218-1
+- files: SKILL.md (Step 3: working rules; Step 4: the playtest-and-verify loop)
+- Replaced the stop-before-edit rule with edit-in-playtest plus a fallback; added place tools, video capture, submit_feedback, frame-rate and plugin-session notes.
+
 ### C-20261115-1 · 2026-11-15 · Studio MCP route to Open Cloud without a key
 - because: R-20261115-1
 - files: SKILL.md (Step 3)

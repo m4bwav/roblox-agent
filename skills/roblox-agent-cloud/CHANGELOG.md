@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261218-1 · 2026-12-18 · Game Server API, new endpoints, Luau asset creation
+- because: R-20261218-1
+- files: SKILL.md (Step 5: other Open Cloud work)
+- Points to the Game Server API beta for multi-step live-server checks, the weekly Open Cloud release notes and asset creation in Luau Execution.
+
 ### C-20261115-1 · 2026-11-15 · Studio MCP route to Open Cloud without a key
 - because: R-20261115-1
 - files: SKILL.md (Step 1)
