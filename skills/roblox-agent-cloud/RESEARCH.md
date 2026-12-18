@@ -42,6 +42,11 @@ Best sources: Roblox Open Cloud docs (`.md` and openapi.json), DevForum Announce
 
 ## Findings log
 
+### R-20261218-1 · 2026-12-18 · Game Server API beta, 350+ Open Cloud endpoints, Luau asset creation
+- track: subject, tooling, practice, testing · magnitude: 0.5 · applied: C-20261218-1
+- Staff 2026-12-17 (DevForum 5035788): Game Server API beta starts Team Test (max 5/place) or Team Create (1/place) servers without Studio, runs Luau, returns results and logs, idles out after 3 min; Team Create tasks forward key scopes. Staff 2026-12-17 (5035761): 350+ new endpoints across 20+ categories since 2026-10, weekly Open Cloud release notes; x-api-key length bug patched 12-18. Staff 2026-12-16 (5035325): CreateAssetAsync/CreateAssetVersionAsync/CreatePlatformContentAsync available in Open Cloud Luau Execution. Also: Memory Stores hash map (12-09). Tooling: jest-roblox-cli v0.4.11, v0.4.12 (patches). Practice: nothing new. Testing: nothing new.
+- Sources: https://devforum.roblox.com/t/5035788 , https://devforum.roblox.com/t/5035761 , https://devforum.roblox.com/t/5035325
+
 ### R-20261115-1 · 2026-11-15 · Studio MCP `open_cloud_invoke`: Open Cloud without an API key
 - track: subject, tooling · magnitude: 0.6 · applied: C-20261115-1
 - Studio's built-in MCP server calls Open Cloud with Studio's auth (published game, manage rights, per-user per-game permission levels, approved upload folders, permanent uploads); three Roblox skills ship with it. Also leads, unconfirmed: Analytics Query API beta and Ads Manager API test on Open Cloud (DevForum). Testing: nothing new.

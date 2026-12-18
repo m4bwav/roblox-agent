@@ -54,6 +54,11 @@ Best sources (primary first): create.roblox.com docs (`.md` form), DevForum Anno
 
 ## Findings log
 
+### R-20261218-1 · 2026-12-18 · Studio MCP: edit during playtest, place tools, full frame rate
+- track: subject, tooling, practice, testing · magnitude: 0.6 · applied: C-20261218-1
+- Staff announcement 2026-12-16 (DevForum 5035671): MCP edits persist during a live playtest (core claim "edit tools fail while a playtest runs" superseded), agents request permissions, open/save/publish places, build and reload plugins in one session (live 12-17); Studio keeps full frame rate while an agent works. Docs list new tools list_place, open_place, save_place, close_place, submit_feedback, generate_animation, generate_avatar; screen_capture records video. Luau asset creation APIs full release for MCP (5035325, needs asset:write, in Balanced). Practice lead: user thread 5036156 "Edit datamodel is not available in Play mode" (2026-12-17), rollout may be uneven. Tooling: Roblox/roblox-studio-agent-plugin v0.2.3 (2026-11-10), Chrrxs/robloxstudio-mcp v3.5.0 to v3.7.0 (community, note). Testing: open-game-eval no commits since 10-05; nothing new.
+- Sources: https://devforum.roblox.com/t/5035671 , https://create.roblox.com/docs/studio/mcp.md , https://devforum.roblox.com/t/5035325
+
 ### R-20261115-1 · 2026-11-15 · Studio MCP `open_cloud_invoke`: Open Cloud without an API key
 - track: subject, tooling · magnitude: 0.4 · applied: C-20261115-1
 - Studio's built-in MCP server calls Open Cloud with Studio's auth (published game, manage rights, per-user per-game permission levels, approved upload folders, permanent uploads); three Roblox skills ship with it. Also leads, unconfirmed: Analytics Query API beta and Ads Manager API test on Open Cloud (DevForum). Testing: nothing new.

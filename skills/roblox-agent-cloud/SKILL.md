@@ -58,6 +58,9 @@ python <this skill>/scripts/rbx_cloud.py publish --universe <id> --place <id> --
 - Cookie-authenticated and unauthenticated web APIs (badges, datastores, game-persistence, inventory, thumbnails, users) get much lower rate limits after 2026-10-19, often around 100 a minute. Open Cloud limits are unchanged, so move scripts to an API key or OAuth 2.0.
 - Data stores: in-game and Open Cloud calls now share one per-experience budget (since 2026-07-29), so a bulk Open Cloud job can starve live servers. Run it off-peak and say so.
 - The instances (Engine) API for editing scripts over Open Cloud is still beta.
+- Game Server API (beta, 2026-12-17): start a Team Test server (up to 5 per place, latest or a given version) or join the Team Create session (one per place, shared with Studio, scripts edit the place) without Studio, send it Luau, read results and logs, stop it; it idles out after 3 minutes. Team Create tasks forward the key's scopes to cloud calls. Use it for multi-step agent checks against one live server; Step 2 stays the route for one-shot tasks. Check the docs and openapi.json for paths and scopes before use.
+- Open Cloud added 350+ endpoints in 20+ categories since 2026-10 (accounts, groups, localization, matchmaking, Studio, Team Create and more) and now has weekly Open Cloud release notes (DevForum 5035761); read them instead of assuming an endpoint is missing. A 2026-12-17 x-api-key length error was patched 2026-12-18.
+- `CreateAssetAsync`, `CreateAssetVersionAsync` and the new `AssetService:CreatePlatformContentAsync` work in Luau Execution tasks (full release 2026-12-16); uploads are permanent, so ask first.
 
 ## Output
 
