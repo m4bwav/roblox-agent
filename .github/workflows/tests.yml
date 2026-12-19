@@ -36,7 +36,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - uses: CompeyDev/setup-rokit@v0.2.1
+      - uses: CompeyDev/setup-rokit@v0.2.2
         with:
           path: tests/fixtures/place
       - name: script tests with rojo, selene, StyLua, luau-lsp and lune installed
