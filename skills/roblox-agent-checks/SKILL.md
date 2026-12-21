@@ -37,6 +37,8 @@ Read the JSON, fix what failed, and run it again until `ok` is true. Quote the s
 | types | `luau-lsp analyze --platform=roblox --defs=... --sourcemap=...` | type errors, unknown requires, wrong instance paths in `--!strict` files | without the definitions every Roblox global is "Unknown global"; plain `luau-analyze` has no Roblox globals at all |
 | lune | `lune run <script>` | logic errors in pure modules | only code that does not touch engine APIs |
 
+luau-lsp 1.71.0 (2026-12-13) and later analyze with Luau's new type solver by default, so an upgrade can add or remove type errors in code nobody touched. Bump it in a commit of its own, read the new errors as real findings first, and pass `--flag:LuauSolverV2=false` only to keep the old solver for a while. It also reports each module's errors once, so compare error lists, not counts, across versions.
+
 ## Step 3: the verification ladder
 
 Climb only as far as the change needs, and say which rung was reached:
