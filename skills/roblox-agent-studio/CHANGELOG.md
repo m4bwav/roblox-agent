@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261221-1 · 2026-12-21 · The 401 fix, headless Studio, open bug reports
+- because: R-20261221-1, R-20261221-2, R-20261221-3
+- files: SKILL.md (Step 3: working rules; Step 4: item numbering), references/troubleshooting-and-servers.md (When the connection breaks; Open bug reports; Headless Studio)
+- The 401 rule names the cause and points at a fix that keeps the token check on, in place of "no fix yet". Headless Studio is offered only to enrolled accounts, with its save and undo limits. The permission tools are named.
+
 ### C-20261218-1 · 2026-12-18 · Edit during playtest, place tools, background frame rate
 - because: R-20261218-1
 - files: SKILL.md (Step 3: working rules; Step 4: the playtest-and-verify loop)

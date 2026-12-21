@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: CompeyDev/setup-rokit@v0.2.1
+      - uses: CompeyDev/setup-rokit@v0.2.2  # 0.2.1 and older fail on Windows runners since a Git for Windows update
       - name: packages
         if: hashFiles('wally.toml') != ''
         run: wally install

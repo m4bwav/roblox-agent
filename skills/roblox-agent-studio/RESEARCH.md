@@ -2,7 +2,7 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: MAINTENANCE.md.
 
-Topic: connecting AI agents to Roblox Studio through its built-in MCP server. Tier `fast`. Last refresh 2026-10-11; next due per `evergreen.json`.
+Topic: connecting AI agents to Roblox Studio through its built-in MCP server. Tier `fast`. Last refresh 2026-12-21; next due per `evergreen.json`.
 
 ## Current understanding
 
@@ -10,6 +10,8 @@ Topic: connecting AI agents to Roblox Studio through its built-in MCP server. Ti
 - Launch: Windows `%LOCALAPPDATA%\Roblox\mcp.bat`, run from its own folder (Roblox's plugin uses `cmd.exe /c "cd /d %LOCALAPPDATA%\Roblox && .\mcp.bat"`); macOS `/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP` or the same under `~/Applications`. Quick Connect writes entries for Claude Code, Claude Desktop, Codex CLI, Cursor, Gemini CLI, VS Code and Antigravity.
 - Roblox published an official agent plugin, Roblox/roblox-studio-agent-plugin (MIT, created 2026-10-07, v0.2.1). It holds no code: it registers the server for macOS and Windows (`plugin:roblox-studio:macos`, `plugin:roblox-studio:windows`; the other OS entry shows as failed), adds one skill `roblox-get-started` (install Studio, enable MCP, handshake, troubleshooting) and ships evals with mocked tool output. It tells agents not to add a second Studio server or use third-party servers. Claude Code install: `/plugin`, search "Roblox Studio" (the repository has no Claude marketplace file; the directory listing is not yet verified). Codex: `codex plugin marketplace add Roblox/roblox-studio-agent-plugin`.
 - Tools (docs updated 2026-10-08; Roblox's plugin README lists a few more, `generate_texture` and `segment_mesh`): script_read, multi_edit, script_search (top 10), script_grep (top 50), search_game_tree, inspect_instance, execute_luau (Edit, Client or Server), get_studio_state, start_stop_play, get_console_output, screen_capture, character_navigation, user_keyboard_input, user_mouse_input, subagent (explore, playtest), generate_mesh, generate_material, generate_procedural_model, wait_job_finished, search_asset, insert_asset, upload_image, store_image, http_get (Roblox docs only), skill, list_roblox_studios. The set varies by Studio version and flags. Every call takes `studio_id` (since 2026-08-19).
+- Headless Studio (`--headless`, no window, one place per process) opened as an Early Access Program on 2026-12-18: Windows and macOS, build 0.752.400 or later, enrolled accounts only, saves on close, no undo (R-20261221-1).
+- The `401 Unauthorized` failures since 2026-10-27 come from token enforcement plus a client running in a Windows app package, whose AppData is redirected; copying `auth.token` to the real folder fixes it with the check on (R-20261221-2).
 - The `skill` tool serves seven Roblox-authored Assistant skills: rbx-create-skill, rbx-debug, rbx-device-simulator-lua, rbx-docs-search, rbx-perf-profiling, rbx-scene-analysis, rbx-unit-test. Creator-authored skills (markdown, name and description frontmatter) shipped 2026-07-09.
 - Known problems (DevForum, 2026-06 to 10): drops every 5 to 15 minutes (toggle the setting), the setting switching off after updates, a place opened before Assistant loads never connecting, clients that send before `initialize` dropped, `mcp.bat` breaking on Windows paths with spaces, Claude Code 2.1.281 breaking the handshake (workaround `MCP_PROTOCOL_NEGOTIATION=legacy`, Roblox fix 2026-09-27), stale `script_read`/`script_grep` corrupting line-anchored `multi_edit`, aligned whitespace failing `multi_edit`, no batch undo, edit tools failing during playtests, the playtest subagent reporting false passes.
 - `execute_luau` capability sandbox: a server-side, flag-gated restriction (missing LoadUnownedAsset, ScriptGlobals, DataStore, Network: no require of unsandboxed modules, `_G` nil, creating or reparenting scripts fails). It hit users on 2026-09-14 (0.738, fixed 09-18) and about 2026-10-01 (0.741, staff: "we are rolling this back", 2026-10-02). Off on 0.742 in all three data models (R-20261011-2). Users read it as the agent refusing. A third rollout is possible; no opt-out has been announced.
@@ -20,6 +22,8 @@ Topic: connecting AI agents to Roblox Studio through its built-in MCP server. Ti
 
 - Is roblox-studio-agent-plugin listed in Anthropic's plugin directory so `/plugin` finds it? Not in claude-plugins-official on 2026-10-11; check again after 2026-10-17.
 - Does the `execute_luau` sandbox apply to external MCP clients as well as Assistant? Both were reported affected; staff did not say. Will a third rollout come with a permission prompt for MCP clients?
+- When does headless Studio leave Early Access, and will it get Linux support or an undo?
+- Has Roblox shipped the token-location fix promised on 2026-11-02 (DevForum 4960526)?
 - Can Chrrxs's server and the built-in one run side by side without tool-name clashes?
 - Will Roblox expose Script Analysis (type errors) through MCP? Staff asked for use cases on 2026-05-28.
 - Tested here on Windows, Studio 0.742: stdio probe (R-20261011-1) and native tools in a Claude Code session (R-20261011-2), including `multi_edit` and playtests. macOS is untested.
@@ -53,6 +57,21 @@ Testing:
 Best sources (primary first): create.roblox.com docs (`.md` form), DevForum Announcements and Studio Bugs threads, the Roblox GitHub org, the npm download API. Noisy: glama and mcpservers listings, vendor blogs (ropilot, creation.dev, obby.fun), "Best Roblox MCP 2026" repos.
 
 ## Findings log
+
+### R-20261221-1 · 2026-12-21 · Subject: headless Studio over MCP, Early Access
+- track: subject, tooling · magnitude: 0.4 · applied: C-20261221-1
+- Announced 2026-12-18 (5038555), missed by the check of the same day. Studio runs with `--headless` and no window, listed with `headless: true`; several can run at once, one place each. The post ships an agent instruction file with launch arguments, limits and troubleshooting. Staff admitted the first accounts the same day and add more daily. The docs page (updated 2026-12-18) does not mention it yet. Not tried here: the account is not enrolled.
+- Sources: https://devforum.roblox.com/t/5038555 , https://create.roblox.com/docs/studio/mcp.md
+
+### R-20261221-2 · 2026-12-21 · Subject: the cause of the 401 and a fix that keeps the token check on
+- track: subject · magnitude: 0.5 · applied: C-20261221-1
+- The thread behind R-20261030-1 was settled on 2026-11-01 and 11-02, and the skill still said "no fix yet". `StudioMCP.exe` started by a packaged (MSIX) app such as Claude Desktop writes `auth.token` into the app's private AppData, and Studio looks in the real one. Staff proposed copying the token to every location; the reporter confirmed it, including by hiding the token again. Staff: enforcement went on around 10-27 and a fix is being worked on.
+- Sources: https://devforum.roblox.com/t/4960526
+
+### R-20261221-3 · 2026-12-21 · Open bug reports, tooling, practice, testing
+- track: subject, tooling, practice, testing · magnitude: 0.1 · applied: C-20261221-1
+- Five user reports from 12-01 to 12-20 without a staff answer (Full access and `x-api-key`, group uploads, empty `upload_directories`, Edit during play in Team Create, `execute_luau` stack overflow) are in the reference as leads. Tooling: Roblox's own plugin is at 129 stars with a push on 12-18; Chrrxs/robloxstudio-mcp stays at v3.7.0; Gizmo (MIT, 1 star, days old) batches calls to save tokens, too new to name. Practice: nothing beyond the headless thread. Testing: open-game-eval unchanged since 10-05.
+- Sources: https://devforum.roblox.com/t/5038110 , https://devforum.roblox.com/t/5038104 , https://devforum.roblox.com/t/5040645 , https://devforum.roblox.com/t/5036156 , https://devforum.roblox.com/t/5010839 , https://github.com/Chrrxs/robloxstudio-mcp , https://github.com/Roblox/open-game-eval
 
 ### R-20261218-1 · 2026-12-18 · Studio MCP: edit during playtest, place tools, full frame rate
 - track: subject, tooling, practice, testing · magnitude: 0.6 · applied: C-20261218-1

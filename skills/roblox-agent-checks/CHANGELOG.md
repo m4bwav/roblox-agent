@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261221-1 · 2026-12-21 · luau-lsp's new default solver; setup-rokit 0.2.2
+- because: R-20261221-1, R-20261221-2
+- files: SKILL.md (Step 2: what each check means), references/roblox-ci.yml
+- Step 2 says what a luau-lsp upgrade to 1.71.0 does to the types check and how to keep the old solver. The CI template uses setup-rokit 0.2.2. rbx_check.py is unchanged.
+
 ### C-20261023-1 · 2026-10-23 · Link the playtest protocol
 - because: owner request (book-learnings track 9); roblox-agent-workflow C-20261023-1
 - files: SKILL.md
