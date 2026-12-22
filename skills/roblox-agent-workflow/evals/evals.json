@@ -57,7 +57,7 @@
     },
     {
       "id": "outcome-1",
-      "kind": "outcome",
+      "kind": "outcome", "holdout": true,
       "prompt": "OnServerEvent:Connect(function(player, amount) player.leaderstats.Coins.Value += amount end) -- add a shop with this.",
       "expectations": [
         "flags that the client chooses the amount",
