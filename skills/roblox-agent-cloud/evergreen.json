@@ -13,9 +13,9 @@
   "source": null,
   "topic": "Roblox Open Cloud for agents: Luau Execution tasks, Jest Roblox engine tests in CI, place version upload, API keys, scopes and rate limits",
   "tier": "fast",
-  "interval_days": 4.67,
-  "last_checked": "2026-12-18",
-  "next_due": "2026-12-23",
+  "interval_days": 3.11,
+  "last_checked": "2026-12-22",
+  "next_due": "2026-12-25",
   "verify_at_use": false,
   "volatile_claims": [],
   "contradiction": null,
@@ -56,12 +56,18 @@
       "m": 0.5,
       "interval_after": 4.67,
       "note": "Game Server API beta, 350+ endpoints and weekly release notes, Luau asset creation; cost: searches 3 · fetches 4 · tool calls 9"
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.5,
+      "interval_after": 3.11,
+      "note": "hourly limit on task creation is real, publishing guide moved to the Assets API, badges grantable over Studio MCP; new reference, retry_after in rbx_cloud.py; cost: searches ~8 · fetches ~50 · tool calls ~105"
     }
   ],
   "counts": {
-    "learnings": 3,
-    "changes": 1,
-    "research": 8,
+    "learnings": 4,
+    "changes": 6,
+    "research": 12,
     "tests": 4
   },
   "consolidate_every": 25,

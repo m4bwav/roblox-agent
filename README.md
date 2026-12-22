@@ -99,15 +99,19 @@ These are measurements from a real run on Windows 11, not claims from a model:
   `number`/`string` mismatch only because the Roblox type definitions were supplied: without them every
   Roblox global reads as "Unknown global".
 - `rbx_cloud.py` passed against a fake Open Cloud server. That test covers create, poll, logs, a refused key,
-  a Saved upload and the refusal to publish live without `--yes`, and the key never appeared in the output.
+  a rate limit, a Saved upload and the refusal to publish live without `--yes`, and the key never appeared in
+  the output.
+- On 2026-10-11 both ran for real. With Studio 0.742, an agent connected over Studio's MCP server, edited a
+  script, read it back and playtested it. `rbx_cloud.py` ran a Luau task, a failing task and two Jest tests on
+  Roblox's servers, and stored two Saved versions of a test place.
 
-Not verified yet: no step of `roblox-agent-studio` has run against a live Studio, and `rbx_cloud.py` has not
-called the real Open Cloud API. Each skill's RESEARCH.md lists these under Open questions.
+Not verified yet: macOS, headless Studio, and a Published upload. Each skill's RESEARCH.md lists what is still
+open.
 
 ## Testing
 
-Every skill carries an eval suite of six cases: two trigger prompts, two decoys that must not fire it, an
-action case proven by a tool call in the trace, and an outcome case. `TESTS.md` in each skill records the
+Every skill carries an eval suite of six or more cases: trigger prompts, decoys that must not fire it, an
+action case proven by a tool call in the trace, and outcome cases. `TESTS.md` in each skill records the
 runs.
 
 CI (`.github/workflows/tests.yml`) runs on Linux, macOS and Windows with Python 3.9 and 3.14:
@@ -153,7 +157,10 @@ Known limits:
 
 - Studio's MCP tool set changes with Studio versions and feature flags.
 - Script Sync's documentation still disagrees with itself about beta status.
-- The place-version endpoint is labeled beta.
+- The place-version endpoint is labeled beta. Roblox's own guide now uploads through the Assets API, and
+  `rbx_cloud.py` has not moved there yet.
+- Roblox also limits how many Luau tasks one account can create in an hour. The number is not documented and
+  it changes, so a busy CI can hit it.
 - Community star counts and download numbers are snapshots from the last refresh.
 
 License: MIT. Security: [SECURITY.md](SECURITY.md). The banner was made with Z-Image Turbo in ComfyUI; the

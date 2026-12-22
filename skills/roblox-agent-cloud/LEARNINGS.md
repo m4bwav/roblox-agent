@@ -30,12 +30,10 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Scope: skill
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-11
 
-<!-- Example (delete once you have a real entry):
-### L-001 · 2026-10-10 · One-line lesson in plain words
-- Trigger: what happened, with dates or counts
-- Hypothesis: why
-- Rule: the shortest instruction that prevents the trigger
-- Evidence: C-20261010-1, T-20261010-1, confirmed 2026-10-10
-- Scope: skill | repo:<slug> | env:<name> | global
-- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-10
--->
+### L-004 · 2026-12-22 · One passing probe does not disprove a reported limit
+- Trigger: the probe of 2026-10-11 (40 task creations in 10 minutes) made Step 2 say that the reported limit of 30 an hour did not reproduce. Staff had lifted it five days earlier, and it came back on 2026-10-26.
+- Hypothesis: Roblox changes limits on its servers without notice and per account, so a probe shows one account on one day.
+- Rule: write a limit down as dated observations (who measured what, and when), keep the report next to the passing probe, and read the later posts of its thread at every refresh before closing it.
+- Evidence: R-20261222-1, R-20261011-1
+- Scope: skill
+- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-12-22

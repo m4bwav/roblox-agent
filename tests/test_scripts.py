@@ -41,11 +41,13 @@ class FakeCloud(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def reply(self, code, obj):
+    def reply(self, code, obj, **headers):
         body = json.dumps(obj).encode()
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
+        for name, value in headers.items():
+            self.send_header(name.replace("_", "-"), value)
         self.end_headers()
         self.wfile.write(body)
 
@@ -55,6 +57,8 @@ class FakeCloud(BaseHTTPRequestHandler):
         FakeCloud.seen.append(("POST", self.path, self.headers.get("x-api-key"), body))
         if self.headers.get("x-api-key") != "test-key":
             return self.reply(401, {"code": "UNAUTHENTICATED"})
+        if "/429/" in self.path:  # a universe whose owner is over the limit
+            return self.reply(429, {"code": "RESOURCE_EXHAUSTED"}, retry_after="3252")
         if self.path.endswith("/luau-execution-session-tasks"):
             return self.reply(200, {"path": TASK, "state": "QUEUED"})
         if "/versions?versionType=" in self.path:
@@ -107,6 +111,15 @@ class CloudTests(unittest.TestCase):
                              str(self.tmp / "task.luau"), env=env)
         self.assertEqual(code, 1, raw)
         self.assertEqual(out["http"], 401)
+        self.assertNotIn("retry_after", out["response"])
+
+    def test_rate_limit_says_how_long_to_wait(self):
+        # Roblox's message is only "Retry after the indicated delay"; the delay is in the header.
+        for args in (["run", "--script", str(self.tmp / "task.luau")], ["publish", "--file", str(self.tmp / "game.rbxl")]):
+            code, out, raw = run(CLOUD, *args, "--universe", "429", "--place", "2", env=self.env)
+            self.assertEqual(code, 1, raw)
+            self.assertEqual(out["http"], 429, raw)
+            self.assertEqual(out["response"], {"code": "RESOURCE_EXHAUSTED", "retry_after": 3252})
 
     def test_publish_saved(self):
         code, out, raw = run(CLOUD, "publish", "--universe", "1", "--place", "2", "--file",

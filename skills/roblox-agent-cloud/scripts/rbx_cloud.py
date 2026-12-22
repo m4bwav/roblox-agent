@@ -11,7 +11,9 @@ scopes on the experience; publish needs universe-places write. publish --type Pu
 live for players and refuses to run without --yes; Saved (the default) only stores a version.
 
 run creates a Luau Execution task, polls it every 3 seconds until COMPLETE, FAILED or CANCELLED (task
-creation is limited to 5 a minute per key owner and a task runs at most 5 minutes), then fetches its logs.
+creation is limited to 5 a minute per key owner, plus an undocumented limit per hour, and a task runs at most
+5 minutes), then fetches its logs. When Roblox refuses a request and says how long to wait (HTTP 429), the wait
+in seconds is in response.retry_after.
 Exit 0 when the task completed (or the upload succeeded), 1 when the task failed or the API refused,
 2 for a usage error. ROBLOX_API_BASE overrides https://apis.roblox.com (used by the tests).
 """
@@ -46,6 +48,9 @@ def request(method, url, key, body=None, content_type="application/json"):
             payload = json.loads(raw)
         except ValueError:
             payload = {"body": raw[:2000]}
+        wait = (e.headers.get("Retry-After") or "").strip()
+        if wait and isinstance(payload, dict):
+            payload["retry_after"] = int(wait) if wait.isdigit() else wait  # seconds, or an HTTP date
         return e.code, payload
     except (urllib.error.URLError, OSError) as e:
         return 0, {"error": str(e)}
