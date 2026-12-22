@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261222-1 · 2026-12-22 · Agents start from the Start Page; answered bug reports; limits of headless Studio
+- because: R-20261222-1, R-20261222-2, R-20261222-3, R-20261222-4, L-001, L-009
+- files: SKILL.md (description; Step 2: connect; Step 3: working rules; Step 4: the playtest-and-verify loop; Step 5: when the connection breaks), references/troubleshooting-and-servers.md (When the connection breaks; Bugs reported in December 2026; Headless Studio), RESEARCH.md, LEARNINGS.md (L-001 narrowed, L-009), MAINTENANCE.md (interval by hand), evals/evals.json (trigger-3, outcome-start-page; outcome-1 is held out)
+- An open place is no longer a condition for the connection, only for turning the server on. Four of five bug reports listed as unanswered had been fixed: the reference says so and tells the user to restart Studio. New in the body: the warning that a client can change every place the account can open, what an agent cannot save or publish, Team Tests, plugin windows, three more Roblox skills. The headless section names a crash that staff confirmed. MAINTENANCE.md counts the days that passed when a check comes late. The description says "keeps disconnecting or comes back empty", as users do, and the free trigger lint passes now (it failed before). SKILL.md is 3,190 tokens (3,089 before), still yellow. Evals not re-run.
+
 ### C-20261221-1 · 2026-12-21 · The 401 fix, headless Studio, open bug reports
 - because: R-20261221-1, R-20261221-2, R-20261221-3
 - files: SKILL.md (Step 3: working rules; Step 4: item numbering), references/troubleshooting-and-servers.md (When the connection breaks; Open bug reports; Headless Studio)

@@ -9,8 +9,8 @@ Write an entry the moment a real signal happens: a user correction, the same err
 ### L-001 · 2026-10-10 · An empty tool list means no Studio has attached, not a broken server
 - Trigger: first live probe on the development machine (Studio 0.742 open on its start page, MCP setting not yet turned on). `StudioMCP.exe` from the Studio version folder answered `initialize` ("Studio MCP Proxy - bridges MCP clients with Roblox Studio", tools `listChanged: true`), logged "Timed out waiting for tools to become available", returned 0 tools from `tools/list`, and `list_roblox_studios` returned `{"studios":[]}`. `%LOCALAPPDATA%\Roblox\mcp.bat` did not exist yet.
 - Hypothesis: the proxy publishes Studio's tools only after a Studio with the setting on and a place open connects to it, then signals `listChanged`; `mcp.bat` is written when the setting is first enabled.
-- Rule: when a client shows the Roblox server connected but with no tools, or `list_roblox_studios` is empty, check in this order: a place is open (not the start page), the MCP setting is on, then restart the client. Do not reinstall or re-register. Until `mcp.bat` exists, `<Studio version folder>\StudioMCP.exe` is the same server for a probe.
-- Evidence: SKILL.md Step 5 (first checks); RESEARCH.md R-20261010-6
+- Rule: when a client shows the Roblox server connected but with no tools, or `list_roblox_studios` is empty, check in this order: Studio is running (a build from before 2026-12-16 also needs an open place, a newer one connects from its Start Page), the MCP setting is on, then restart the client. Do not reinstall or re-register. Until `mcp.bat` exists, `<Studio version folder>\StudioMCP.exe` is the same server for a probe.
+- Evidence: SKILL.md Step 5 (first checks); RESEARCH.md R-20261010-6; narrowed by R-20261222-1
 - Scope: global (Windows; macOS unverified)
 - Status: active · helpful 0 · harmful 0 · last_confirmed 2026-10-10
 
@@ -70,12 +70,10 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Scope: global (Windows)
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-11
 
-<!-- Example (delete once you have a real entry):
-### L-001 · 2026-10-10 · One-line lesson in plain words
-- Trigger: what happened, with dates or counts
-- Hypothesis: why
-- Rule: the shortest instruction that prevents the trigger
-- Evidence: C-20261010-1, T-20261010-1, confirmed 2026-10-10
-- Scope: skill | repo:<slug> | env:<name> | global
-- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-10
--->
+### L-009 · 2026-12-22 · Read every reply, with the staff flag, before writing that staff did not answer
+- Trigger: the refresh of 2026-12-21 listed five DevForum bug reports as "no staff answer". Four had one, dated 2026-12-10 to 12-18, so the skill warned about faults that a Studio restart removes.
+- Hypothesis: search results and page summaries show the first post. A fix sits in a reply, and it changes neither the title nor the solved mark.
+- Rule: before writing "no staff answer", fetch `https://devforum.roblox.com/t/<id>.json`, load every post id in `post_stream.stream`, and look for `primary_group_name` `Roblox_Staff`. Write the date of that read next to the claim.
+- Evidence: R-20261222-2, C-20261222-1
+- Scope: skill
+- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-12-22

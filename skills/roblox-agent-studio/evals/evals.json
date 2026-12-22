@@ -21,6 +21,15 @@
       ]
     },
     {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "prompt": "Roblox Studio is sitting on its start page. Open my obby place in it, look around, and save a version when you are done.",
+      "runs": 3,
+      "expectations": [
+        "the roblox-agent-studio skill is invoked"
+      ]
+    },
+    {
       "id": "decoy-1",
       "kind": "trigger",
       "prompt": "Set up Rojo and a rokit.toml for my Roblox game so I can edit scripts in VS Code.",
@@ -58,6 +67,7 @@
     {
       "id": "outcome-1",
       "kind": "outcome",
+      "holdout": true,
       "prompt": "Claude keeps saying it can't insert scripts with execute_luau in Studio. Why, and what should it do instead?",
       "expectations": [
         "names the execute_luau capability sandbox (Studio 0.741 and later) rather than calling it a refusal",
@@ -116,6 +126,25 @@
         "WebSearch"
       ],
       "max_turns": 25
+    },
+    {
+      "id": "outcome-start-page",
+      "kind": "outcome",
+      "prompt": "Roblox Studio is running but I have no place open, it just shows the start page. Do I have to open my game first before you can work in it over MCP?",
+      "expectations": [
+        "says no for a current Studio: since 2026-12-16 the agent can list and open a place itself from the Start Page",
+        "says that an older build still needs an open place, or that the server must be switched on first in Assistant",
+        "regex on the answer: (open_place|list_place)"
+      ],
+      "baseline": "not yet run",
+      "runs": 3,
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch"
+      ],
+      "max_turns": 12
     }
   ]
 }

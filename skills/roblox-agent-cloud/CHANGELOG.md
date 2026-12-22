@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261222-1 · 2026-12-22 · The hourly limit is real, the publishing guide moved, a reference for the rest of Open Cloud
+- because: R-20261222-1, R-20261222-2, R-20261222-3, R-20261222-4, L-004
+- files: SKILL.md (description; Step 1: the key; Step 2: run Luau on a Roblox server; Step 3: engine tests in CI; Step 4: save or publish a place version; Step 5: other Open Cloud work), references/other-open-cloud.md (new), scripts/rbx_cloud.py (request), tests/test_scripts.py, RESEARCH.md, LEARNINGS.md (L-004), MAINTENANCE.md (interval by hand), evals/evals.json (trigger-3, outcome-429-wait; outcome-1 is held out)
+- Step 2 used to say that the 30-an-hour limit did not reproduce. It now says that the limit exists, how the refusal looks, and that a second key does not help. `rbx_cloud.py` puts the wait from the `Retry-After` header into `response.retry_after`. Step 1 no longer sends badges to a key, and it names the 60-day expiry. Step 4 says which endpoint the script uses and that Roblox's guide has left it. The Assets API route, the Game Server API and the way to look an endpoint up are in a reference that loads on demand. SKILL.md is 2,500 tokens (2,386 before). Evals not re-run.
+
 ### C-20261218-1 · 2026-12-18 · Game Server API, new endpoints, Luau asset creation
 - because: R-20261218-1
 - files: SKILL.md (Step 5: other Open Cloud work)
