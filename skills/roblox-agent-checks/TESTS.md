@@ -8,6 +8,14 @@ Entry shape: `### T-YYYYMMDD-n · date · harness · env · passed/total`, then 
 
 ## Runs
 
+### T-20261221-1 · 2026-12-21 · `evergreen.py worth --ab` (headless `claude -p`, fresh temp folder per run, Sonnet 5.5) and `trigger-probe` · Windows 11, Claude Code · 18/18 after the fix
+- First run, old description: outcome-new-solver 3/3 with the skill installed, 2/3 without, but the skill never loaded (class undertrigger), so that difference is chance.
+- After C-20261221-2: outcome-new-solver 3/3, the skill loaded in all three runs.
+- Trigger probe with the new description: trigger-1, trigger-2 and trigger-3 fired 3/3 each; decoy-1 and decoy-2 fired 0/3.
+- not covered: action-1 and outcome-1 were not re-run.
+- caveat: the no-skill arm still loads the user-level instructions of the machine, so a baseline here is not perfectly clean.
+- led to: C-20261221-2
+
 ### T-20261010-3 · 2026-10-10 · evergreen-tester subagents (one trigger case and one decoy, one run each) · Windows 11 dev machine, Claude Code · 2/2
 - trigger-2 pass (after roblox-agent-project; see that skill's C-20261010-2), decoy-1 pass
 - led to: none

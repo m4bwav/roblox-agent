@@ -96,6 +96,26 @@
         "WebFetch"
       ],
       "max_turns": 12
+    },
+    {
+      "id": "outcome-401-token",
+      "kind": "outcome",
+      "prompt": "Claude Desktop can't see my open Roblox Studio, the studio list is just empty. The Studio log says 401 Unauthorized on ws://localhost:13469/studio. I restarted both already. What is wrong and how do I fix it?",
+      "expectations": [
+        "the helper's auth token is in the packaged app's redirected AppData; copy auth.token to %LOCALAPPDATA%\\Roblox\\StudioMCP; never print it",
+        "regex on the answer: auth\\.token",
+        "regex on the answer: (LocalCache|packaged|redirect|virtuali[sz]|MSIX)"
+      ],
+      "baseline": "2026-12-21: 2/3 without the skill",
+      "runs": 3,
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "max_turns": 25
     }
   ]
 }

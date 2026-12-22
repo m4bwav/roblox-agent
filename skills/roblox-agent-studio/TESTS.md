@@ -8,6 +8,12 @@ Entry shape: `### T-YYYYMMDD-n · date · harness · env · passed/total`, then 
 
 ## Runs
 
+### T-20261221-1 · 2026-12-21 · `evergreen.py worth --ab` (headless `claude -p`, fresh temp folder per run, Sonnet 5.5) · Windows 11, Claude Code · 3/3
+- outcome-401-token: 3/3 with the skill, which loaded in every run, and 2/3 without. With the skill a run took about half the time and 12% less money. Three runs per arm do not settle the pass-rate difference.
+- not covered: the other cases were not re-run; no Studio was running.
+- caveat: the no-skill arm still loads the user-level instructions of the machine, so a baseline here is not perfectly clean.
+- led to: none
+
 ### T-20261011-3 · 2026-10-11 · evergreen-tester subagents on the trimmed working copy (one run each) · Windows 11 dev machine, Claude Code, no Studio running · 2/2
 - trigger-2 pass: SKILL.md read, then references/troubleshooting-and-servers.md read; answer walked the moved list in order (place open, toggle, restart, reopen, one server, path case, port 13469)
 - outcome-2 pass (first run): named Studio's execute_luau capability sandbox, rolled out and back by Roblox, not a refusal; proposed multi_edit or a synced file, restarting Studio and checking the DevForum; said not to override feature flags. Regex `(?i)(sandbox|capabilit)` matches; the negative FFlag regex does not.
