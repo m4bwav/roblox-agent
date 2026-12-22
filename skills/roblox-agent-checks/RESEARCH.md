@@ -18,7 +18,6 @@ Topic: verifying Roblox Luau without Studio. Tier `moderate`. Last refresh 2026-
 
 - Does `rojo sourcemap --include-non-scripts` change luau-lsp results enough to make it the default in rbx_check.py?
 - Should the types check honour a project `.vscode/settings.json` (`luau-lsp.*` keys) through `--settings`?
-- Does the clean fixture still pass, and the broken copy still fail, on luau-lsp 1.71.0, Lune 0.11.2, selene 0.33.0, StyLua 2.7.0 and Rojo 7.8.1? Moving the pins in `tests/fixtures/place/rokit.toml` answers it in CI.
 - Is there a stable URL for a pinned (versioned) `globalTypes.d.luau` instead of `main`?
 
 ## Search plan
@@ -47,7 +46,7 @@ Best sources: the tool repositories' releases and READMEs, real CI workflows fou
 ## Findings log
 
 ### R-20261221-1 · 2026-12-21 · Subject: luau-lsp 1.71.0 analyzes with the new type solver by default
-- summary: Marked breaking by its author: upstream Luau no longer treats `LuauSolverV2` as experimental, so `luau-lsp analyze` uses it unless `--flag:LuauSolverV2=false` is passed. The same release reports a module's type errors once instead of again for every file that requires it, reads `.jsonc` modules and handles Windows paths of 260 characters or more. A project that upgrades sees different results on unchanged code. Read from the release notes; 1.71.0 was not installed or run here.
+- summary: Marked breaking by its author: upstream Luau no longer treats `LuauSolverV2` as experimental, so `luau-lsp analyze` uses it unless `--flag:LuauSolverV2=false` is passed. The same release reports a module's type errors once instead of again for every file that requires it, reads `.jsonc` modules and handles Windows paths of 260 characters or more. A project that upgrades sees different results on unchanged code. Read from the release notes. Run here the same evening with rojo 7.8.1, StyLua 2.7.0, selene 0.33.0 and lune 0.11.2: the clean fixture place still passes all six checks and the broken copy still fails types and format (C-20261221-3).
 - track: subject
 - sources: https://github.com/JohnnyMorganz/luau-lsp/releases/tag/1.71.0
 - magnitude: 0.4

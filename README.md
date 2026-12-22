@@ -93,7 +93,8 @@ These are measurements from a real run on Windows 11, not claims from a model:
   7.7.1, StyLua 2.6.0, selene 0.32.0, luau-lsp 1.70.1 and lune 0.10.5. Rokit's shims work only inside a folder
   whose `rokit.toml` lists the tool, so the check script runs every tool from the project folder.
 - `rbx_check.py` on the fixture place in `tests/fixtures/place`: build, sourcemap, lint, format, types and a
-  Lune unit test all pass, in about 3 seconds in total.
+  Lune unit test all pass, in about 3 seconds in total. Run again on 2026-12-21 with rojo 7.8.1, StyLua 2.7.0,
+  selene 0.33.0, luau-lsp 1.71.0 (new type solver) and lune 0.11.2: the same six checks pass.
 - On a copy with one bad file added, lint, format and types fail and build still passes. luau-lsp caught a
   `number`/`string` mismatch only because the Roblox type definitions were supplied: without them every
   Roblox global reads as "Unknown global".

@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261221-3 · 2026-12-21 · The fixture place runs on the current tools
+- because: R-20261221-1, R-20261221-2 (their open question)
+- files: ../../tests/fixtures/place/rokit.toml, ../../README.md (Verified on a real machine), RESEARCH.md
+- Pins moved to rojo 7.8.1, StyLua 2.7.0, selene 0.33.0, luau-lsp 1.71.0 and lune 0.11.2. rbx_check.py is unchanged and still tells the clean place from the broken one, with luau-lsp's new default solver.
+
 ### C-20261221-2 · 2026-12-21 · The skill loads for type errors after a luau-lsp upgrade
 - because: T-20261221-1
 - files: SKILL.md (description), evals/evals.json (trigger-3, outcome-new-solver)
