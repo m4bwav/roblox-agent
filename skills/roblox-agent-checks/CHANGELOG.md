@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261221-2 · 2026-12-21 · The skill loads for type errors after a luau-lsp upgrade
+- because: T-20261221-1
+- files: SKILL.md (description), evals/evals.json (trigger-3, outcome-new-solver)
+- Step 2 explains the new default solver, but the description did not mention upgrades and the skill stayed unloaded. One trigger phrase added.
+
 ### C-20261221-1 · 2026-12-21 · luau-lsp's new default solver; setup-rokit 0.2.2
 - because: R-20261221-1, R-20261221-2
 - files: SKILL.md (Step 2: what each check means), references/roblox-ci.yml
