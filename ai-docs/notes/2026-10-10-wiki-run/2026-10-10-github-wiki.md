@@ -67,6 +67,12 @@ Gaps 1 and 2 were fixed in 0.1.2 (PR #1) and the wiki was updated for them on 20
 - Spliced the three outputs from the saved run into Checks and Open-Cloud by script (no retyping); rewrote the Checks and FAQ sentences about the skip; set 0.1.2 on Home, Development and the footer; Writing-Roblox-Code no longer names a version.
 - `check` 0 errors; `outputs` 34 checked, 0 missing, 3 skipped; `snippets` 0 missing; everwrite 0 strong. Wiki commit `230a387`; `live`: 10 pages, 0 failures, 4 anchor links, 0 broken.
 
+## Update for 0.1.14 (2026-12-22)
+
+- The verify script has one new case, `cloud-hourly-limit`: the fake server answers 429 with a Retry-After header. Run against `git archive v0.1.14` with rojo 7.8.1, selene 0.33.0, StyLua 2.7.0, luau-lsp 1.71.0 and lune 0.11.2: 20 sections, 16 as before. The tool versions and the column of one type error changed.
+- Rewritten: the Start Page, editing during a playtest, the sandbox of `execute_luau`, place tools and headless Studio (Studio-MCP, FAQ, Choosing-a-Route); the hourly limit, the real runs of 2026-10-11 and the Assets API (Open-Cloud); the new type solver (Checks); `rojo upload` (Project-on-Disk); design before code (Writing-Roblox-Code).
+- `outputs`: 38 checked, 1 missing (the `ok True` line on Install-Rokit, typed by hand on 2026-12-06), 3 skipped. `check`: 0 errors. All pages are live.
+
 ## Updating the wiki later
 
 1. `git -C <wiki dir> pull --ff-only`.

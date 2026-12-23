@@ -1,10 +1,10 @@
 === installed
 Python 3.14.6
-Rojo 7.7.1
-selene 0.32.0
-stylua 2.6.0
-1.70.1
-lune 0.10.5
+Rojo 7.8.1
+selene 0.33.0
+stylua 2.7.0
+1.71.0
+lune 0.11.2
 === check-help
 $ python rbx_check.py --help
 Run the no-Studio checks on a Rojo-style Roblox project and print one JSON object.
@@ -197,7 +197,7 @@ $ python rbx_check.py broken
       "output_tail": [
         "[INFO] Loading definitions file: @roblox - <cache>\globalTypes.d.luau",
         "[WARN] client does not allow didChangeWatchedFiles registration - automatic updating on sourcemap changes disabled",
-        "<demo>\broken\src\shared\Bad.luau [game/ReplicatedStorage/Shared/Bad](3,1): TypeError: Expected this to be 'number', but got 'string'",
+        "<demo>\broken\src\shared\Bad.luau [game/ReplicatedStorage/Shared/Bad](3,19): TypeError: Expected this to be 'number', but got 'string'",
         "src/shared/Bad.luau(2,7): LocalUnused: Variable 'unused' is never used; prefix with '_' to silence"
       ],
       "output_lines": 4
@@ -244,7 +244,7 @@ $ python rbx_check.py broken --only types
       "output_tail": [
         "[INFO] Loading definitions file: @roblox - <cache>\globalTypes.d.luau",
         "[WARN] client does not allow didChangeWatchedFiles registration - automatic updating on sourcemap changes disabled",
-        "<demo>\broken\src\shared\Bad.luau [game/ReplicatedStorage/Shared/Bad](3,1): TypeError: Expected this to be 'number', but got 'string'",
+        "<demo>\broken\src\shared\Bad.luau [game/ReplicatedStorage/Shared/Bad](3,19): TypeError: Expected this to be 'number', but got 'string'",
         "src/shared/Bad.luau(2,7): LocalUnused: Variable 'unused' is never used; prefix with '_' to silence"
       ],
       "output_lines": 4
@@ -403,6 +403,19 @@ $ python rbx_cloud.py run --universe 1234567 --place 7654321 --version 12 --scri
 }
 $ echo $?
 0
+=== cloud-hourly-limit
+$ python rbx_cloud.py run --universe 1234567 --place 7654321 --script task.luau
+{
+  "ok": false,
+  "stage": "create",
+  "http": 429,
+  "response": {
+    "code": "RESOURCE_EXHAUSTED",
+    "retry_after": 1840
+  }
+}
+$ echo $?
+1
 === cloud-wrong-key
 $ python rbx_cloud.py run --universe 1234567 --place 7654321 --script task.luau
 {

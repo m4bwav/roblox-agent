@@ -39,6 +39,7 @@ CASES = [
     ("cloud-publish-dry-run", "python rbx_cloud.py publish --universe 1234567 --place 7654321 --file game.rbxl --dry-run"),
     ("cloud-no-key", "python rbx_cloud.py run --universe 1234567 --place 7654321 --script task.luau"),
     ("cloud-run", "python rbx_cloud.py run --universe 1234567 --place 7654321 --version 12 --script task.luau"),
+    ("cloud-hourly-limit", "python rbx_cloud.py run --universe 1234567 --place 7654321 --script task.luau"),
     ("cloud-wrong-key", "python rbx_cloud.py run --universe 1234567 --place 7654321 --script task.luau"),
     ("cloud-publish-saved", "python rbx_cloud.py publish --universe 1234567 --place 7654321 --file game.rbxl"),
     ("cloud-publish-live-refused", "python rbx_cloud.py publish --universe 1234567 --place 7654321 --file game.rbxl --type Published"),
@@ -65,16 +66,20 @@ class FakeCloud(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def reply(self, code, obj):
+    def reply(self, code, obj, retry_after=None):
         body = json.dumps(obj).encode()
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
+        if retry_after:
+            self.send_header("Retry-After", retry_after)
         self.end_headers()
         self.wfile.write(body)
 
     def do_POST(self):
         self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        if self.headers.get("x-api-key") == "busy-key":  # an account over the hourly limit on new tasks
+            return self.reply(429, {"code": "RESOURCE_EXHAUSTED"}, retry_after="1840")
         if self.headers.get("x-api-key") != "demo-key":
             return self.reply(401, {"code": "UNAUTHENTICATED", "message": "Invalid API key."})
         if self.path.endswith("/luau-execution-session-tasks"):
@@ -139,6 +144,8 @@ def main():
         env = dict(base)
         if label in ("cloud-run", "cloud-publish-saved", "cloud-publish-live-refused"):
             env.update(ROBLOX_API_BASE="http://127.0.0.1:%d" % port, ROBLOX_API_KEY="demo-key")
+        if label == "cloud-hourly-limit":
+            env.update(ROBLOX_API_BASE="http://127.0.0.1:%d" % port, ROBLOX_API_KEY="busy-key")
         if label == "cloud-wrong-key":
             env.update(ROBLOX_API_BASE="http://127.0.0.1:%d" % port, ROBLOX_API_KEY="revoked-key")
         env["RBX_CLOUD_POLL"] = "0.1"
