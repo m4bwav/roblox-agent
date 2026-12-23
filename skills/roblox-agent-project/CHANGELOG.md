@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261222-1 · 2026-12-22 · `rojo upload` publishes live by default
+- because: roblox-agent-cloud:R-20261222-2
+- files: SKILL.md (Step 5: scaffold or convert)
+- Step 5 says that `rojo upload` goes live unless `--skip-publish` is given, and that it falls back to the login cookie on the machine.
+
 ### C-20261218-1 · 2026-12-18 · Rojo 7.8: upload key scopes
 - because: R-20261218-1
 - files: SKILL.md (route table; Step 5: scaffold or convert)

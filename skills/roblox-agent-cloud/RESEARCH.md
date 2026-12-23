@@ -94,7 +94,7 @@ Best sources: Roblox Open Cloud docs (`.md` and openapi.json), DevForum Announce
 - Upload refused with HTTP 409 "Server is busy and unable to process your upload request" twice, 90 seconds apart, while Studio had the place open; accepted at once after Studio closed it.
 - Jest Roblox: Wally publishes 3.20.x only as `roblox/jest` and `roblox/jest-globals` (`jsdotlua/jest` stops at 3.10.0). Without `ServerScriptService.LoadStringEnabled` every suite fails with "loadstring() is not available" and Jest reports 0 tests; with it, 2 of 2 passed. run-jest.luau now counts failed suites.
 - Rate: 40 task creations at one per 15 seconds, all accepted (44 that day); the DevForum "about 30 an hour" lead did not reproduce.
-- Magnitude: m2 (procedure fixes in Step 3 and Step 4; no API change)
+- Magnitude: 0.2 (procedure fixes in Step 3 and Step 4; no API change; written as 2 until 2026-12-22)
 
 ### R-20261010-4 · 2026-10-10 · Testing: fake-server tests for rbx_cloud.py
 - summary: A local HTTP server reproduces create, poll (PROCESSING then COMPLETE), logs, a 401 for a wrong key and a place upload; the script passes, never prints the key, and refuses Published without `--yes`. Live API run still owed.

@@ -55,7 +55,7 @@ rokit add UpliftGames/wally      # or pesde-pkg/pesde, only if the project uses 
 
 - New place: `rojo init` (place template, `.luau` files, runs `git init`; `--skip-git` to skip it). It maps `ReplicatedStorage.Shared` to `src/shared`, `ServerScriptService.Server` to `src/server`, and `StarterPlayer.StarterPlayerScripts.Client` to `src/client`. Then add `selene.toml` with `std = "roblox"`.
 - Existing place file: `rojo syncback` pulls it into the project layout. Review the diff before committing.
-- `rojo upload` (7.8.0) uses the newer asset endpoints: publishing a place needs an Open Cloud key with `universe:publish`, `--skip-publish` needs `universe-places:write`, models need `asset:write`. Check the key before upgrading a CI upload.
+- `rojo upload` (7.8.0) uses the newer asset endpoints: publishing a place needs an Open Cloud key with `universe:publish`, `--skip-publish` needs `universe-places:write`, models need `asset:write`. Check the key before upgrading a CI upload. It publishes live unless `--skip-publish` is given, and without `--api-key` it uses the Roblox login cookie on the machine, so run it only when the user asks for it.
 - `.gitignore`: built `*.rbxl` / `*.rbxlx`, `sourcemap.json`, `Packages/`, `ServerPackages/`, `DevPackages/` (Wally), `roblox_packages/` (pesde).
 - Packages: `wally install` or `pesde install` after any manifest change. Point luau-lsp at the Wally types with `wally-package-types` when the project uses it.
 
