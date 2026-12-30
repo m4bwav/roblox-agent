@@ -68,6 +68,8 @@ In Claude Code:
     /plugin marketplace add m4bwav/roblox-agent
     /plugin install roblox-agent@roblox-agent
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/roblox-agent`.
+
 Install Roblox's own plugin next to it for the Studio connection: run `/plugin` and search for "Roblox
 Studio". roblox-agent never registers a Studio server itself, so the two never duplicate tools.
 
